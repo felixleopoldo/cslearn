@@ -111,10 +111,19 @@
 
 <span class="sd">    Counts missing edges, extra edges, and reversed edges. A reversal counts</span>
 <span class="sd">    as 1, not 2.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; from cslearn.evaluate import shd_edges</span>
+<span class="sd">        &gt;&gt;&gt; shd_edges({(&quot;b&quot;, &quot;a&quot;)}, {(&quot;a&quot;, &quot;b&quot;)})</span>
+<span class="sd">        1</span>
+<span class="sd">        &gt;&gt;&gt; shd_edges({(&quot;a&quot;, &quot;b&quot;), (&quot;b&quot;, &quot;a&quot;)}, {(&quot;a&quot;, &quot;b&quot;)})</span>
+<span class="sd">        1</span>
+<span class="sd">        &gt;&gt;&gt; shd_edges({(&quot;a&quot;, &quot;b&quot;), (&quot;b&quot;, &quot;a&quot;)}, set())</span>
+<span class="sd">        2</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">est_edges</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">estimated_edges</span><span class="p">)</span>
     <span class="n">true_edges</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">true_edges</span><span class="p">)</span>
-    <span class="n">reversals</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">est_edges</span> <span class="k">if</span> <span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span> <span class="ow">in</span> <span class="n">true_edges</span><span class="p">)</span>
+    <span class="n">reversals</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">est_edges</span> <span class="k">if</span> <span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span> <span class="ow">in</span> <span class="n">true_edges</span> <span class="ow">and</span> <span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">est_edges</span><span class="p">)</span>
     <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">est_edges</span><span class="o">.</span><span class="n">symmetric_difference</span><span class="p">(</span><span class="n">true_edges</span><span class="p">))</span> <span class="o">-</span> <span class="n">reversals</span></div>
 
 
