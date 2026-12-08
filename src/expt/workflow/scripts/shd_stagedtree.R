@@ -40,7 +40,7 @@ true_set <- paste(true_df$u, true_df$v)
 
 if (length(est_set) > 0) {
   est_rev <- sapply(strsplit(est_set, " "), function(p) paste(p[2], p[1]))
-  reversals <- sum(est_rev %in% true_set)
+  reversals <- sum(est_rev %in% true_set & !(est_rev %in% est_set))
 } else {
   reversals <- 0L
 }

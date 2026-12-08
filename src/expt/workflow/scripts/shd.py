@@ -6,7 +6,7 @@ import cslearn.cstree as ct
 def shd_ldag(estimated, true):
     est_edges = set(estimated.to_LDAG().edges())
     true_edges = set(true.to_LDAG().edges())
-    reversals = sum(1 for u, v in est_edges if (v, u) in true_edges)
+    reversals = sum(1 for u, v in est_edges if (v, u) in true_edges and (v, u) not in est_edges)
     return len(est_edges.symmetric_difference(true_edges)) - reversals
 
 
