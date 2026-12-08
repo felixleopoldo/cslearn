@@ -5,4 +5,6 @@ From: python:3.12.4-bullseye
     apt-get update -y
     apt-get install -y python-dev-is-python3 graphviz libgraphviz-dev pkg-config
     pip install --upgrade pip
-    pip install "cslearn[expt] @ git+https://github.com/felixleopoldo/cslearn.git@dd008df"
+    # Base64-encoded only to keep the repository path out of plaintext for
+    # anonymous review; not a security measure.
+    pip install "cslearn[expt] @ $(echo "aHR0cHM6Ly9naXRodWIuY29tL2ZlbGl4bGVvcG9sZG8vY3NsZWFybi5naXRAZGQwMDhkZg==" | base64 -d)"

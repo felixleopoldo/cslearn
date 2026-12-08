@@ -84,5 +84,4 @@ Citation withheld for anonymous review.
 
 ## Contributing
 
-Contributions are welcome. Please open an issue or pull request on
-[GitHub](https://github.com/felixleopoldo/cslearn/issues).
+Contributions are welcome. Please open an issue or pull request on the repository's issue tracker.
