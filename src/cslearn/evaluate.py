@@ -25,10 +25,19 @@ def shd_edges(estimated_edges, true_edges) -> int:
 
     Counts missing edges, extra edges, and reversed edges. A reversal counts
     as 1, not 2.
+
+    Examples:
+        >>> from cslearn.evaluate import shd_edges
+        >>> shd_edges({("b", "a")}, {("a", "b")})
+        1
+        >>> shd_edges({("a", "b"), ("b", "a")}, {("a", "b")})
+        1
+        >>> shd_edges({("a", "b"), ("b", "a")}, set())
+        2
     """
     est_edges = set(estimated_edges)
     true_edges = set(true_edges)
-    reversals = sum(1 for u, v in est_edges if (v, u) in true_edges)
+    reversals = sum(1 for u, v in est_edges if (v, u) in true_edges and (v, u) not in est_edges)
     return len(est_edges.symmetric_difference(true_edges)) - reversals
 
 

@@ -3,7 +3,7 @@ import random
 import numpy as np
 
 from cslearn import cstree as ct
-from cslearn.evaluate import kl_divergence, shd_ldag
+from cslearn.evaluate import kl_divergence, shd_edges, shd_ldag
 
 
 def test_kl_divergence():
@@ -65,3 +65,11 @@ def test_shd_ldag():
     t1.to_LDAG = lambda: LDAGClass(nx.DiGraph([(0, 1)]))
     t2.to_LDAG = lambda: LDAGClass(nx.DiGraph([(1, 0)]))
     assert shd_ldag(t1, t2) == 1  # one reversal, not 2
+
+
+def test_shd_edges_undirected_edge():
+    truth = {("a", "b")}
+    assert shd_edges({("a", "b"), ("b", "a")}, truth) == 1
+    assert shd_edges({("b", "a")}, truth) == 1
+    assert shd_edges({("a", "b"), ("b", "a")}, set()) == 2
+    assert shd_edges({("a", "b")}, truth) == 0
